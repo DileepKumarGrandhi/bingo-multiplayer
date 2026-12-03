@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo Party — Multiplayer Bingo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">B</span> Bingo Party</a>
+      <span class="online-pill"><span class="dot"></span> Live multiplayer</span>
+    </header>
+
+    <section id="homeView" class="hero-view">
+      <div class="hero-copy">
+        <p class="eyebrow">THE CLASSIC, TOGETHER</p>
+        <h1>Bring your people.<br><span>Play your numbers.</span></h1>
+        <p class="subhead">Create a room, invite your friends and race to complete your first line.</p>
+      </div>
+      <div class="home-card">
+        <label for="playerName">Your name</label>
+        <input id="playerName" maxlength="20" placeholder="e.g. Alex" autocomplete="nickname">
+        <button id="createBtn" class="primary-btn">Create a room <span>→</span></button>
+        <div class="or-divider"><span>OR JOIN A ROOM</span></div>
+        <label for="roomCode">Room code</label>
+        <input id="roomCode" maxlength="4" inputmode="numeric" placeholder="4-digit code">
+        <button id="joinBtn" class="secondary-btn">Join room</button>
+        <p class="hint">2–10 players · No account needed</p>
+      </div>
+    </section>
+
+    <section id="lobbyView" class="game-view hidden">
+      <div class="room-heading">
+        <div><p class="eyebrow">YOUR GAME ROOM</p><h2>Room <span id="roomCodeLabel" class="room-code">----</span></h2></div>
+        <button id="copyCodeBtn" class="secondary-btn compact">Copy invite code</button>
+      </div>
+      <div class="lobby-grid">
+        <div class="panel players-panel">
+          <div class="panel-title"><h3>Players</h3><span id="playerCount" class="count-pill">0/10</span></div>
+          <ul id="playerList" class="player-list"></ul>
+          <p class="hint">Share the room code with your friends.</p>
+          <button id="startBtn" class="primary-btn">Start game <span>→</span></button>
+          <p id="hostHint" class="hint"></p>
+        </div>
+        <div class="panel how-panel">
+          <p class="eyebrow">HOW TO WIN</p>
+          <h3>Complete any one line.</h3>
+          <p>Mark five numbers in a horizontal row, vertical column or diagonal. The centre FREE square is already marked.</p>
+          <div class="mini-line"><span>12</span><span>24</span><span class="free">FREE</span><span>53</span><span>69</span></div>
+          <p class="hint">The host draws numbers for everyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameView" class="game-view hidden">
+      <div class="game-heading">
+        <div><p class="eyebrow">ROOM <span id="gameRoomCode"></span></p><h2>Let's play Bingo!</h2></div>
+        <div id="gameStatus" class="status-pill">Waiting for next number</div>
+      </div>
+      <div id="winnerBanner" class="winner-banner hidden"></div>
+      <div class="game-layout">
+        <div class="panel board-panel">
+          <div class="board-top"><h3>Your card</h3><span id="playerLabel" class="hint"></span></div>
+          <div class="bingo-grid bingo-letters"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+          <div id="bingoBoard" class="bingo-grid"></div>
+        </div>
+        <aside class="side-column">
+          <div class="panel draw-panel">
+            <p class="eyebrow">LATEST NUMBER</p>
+            <div id="latestNumber" class="latest-number">—</div>
+            <p id="latestLabel" class="hint">Waiting for host to draw</p>
+            <button id="drawBtn" class="primary-btn">Draw next number</button>
+            <p id="drawHint" class="hint"></p>
+          </div>
+          <div class="panel called-panel">
+            <div class="panel-title"><h3>Called numbers</h3><span id="calledCount" class="count-pill">0</span></div>
+            <div id="calledNumbers" class="called-numbers"><span class="hint">Numbers will appear here.</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status"></div>
+    <footer>Made for game night <span>✦</span> First line wins</footer>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
